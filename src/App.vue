@@ -10,8 +10,10 @@ const agregarItem = () => {
   pedido.value.items.push({
     id: crypto.randomUUID(),
     producto: '',
-    precio: 1,
-    cantidad: 1
+    precio: 0,
+    cantidad: 0,
+    cantidadTocada: false,
+    precioTocado: false
   })
 }
 const eliminarItem = (index) => {
@@ -64,16 +66,21 @@ const handleEnviarPedido = () => {
             </div>
             <div class="mb-3">
               <label class="form-label" :for="`cantidad-${item.id}`">Cantidad</label>
-              <input class="form-control" :class="{ 'border border-danger': esCantidadInvalida(item.cantidad) }"
+              <input class="form-control"
+                :class="{ 'border border-danger': esCantidadInvalida(item.cantidad) && item.cantidadTocada }"
                 type="number" :name="`cantidad-${item.id}`" :id="`cantidad-${item.id}`"
-                v-model.number.lazy="item.cantidad" @change="esCantidadInvalida(item.cantidad)">
-              <p class="text-danger" v-if="esCantidadInvalida(item.cantidad)">⚠︎ Cantidad debe ser mayor a 0</p>
+                v-model.number.lazy="item.cantidad" @blur="item.cantidadTocada = true">
+              <p class=" text-danger" v-if="esCantidadInvalida(item.cantidad) && item.cantidadTocada">⚠︎ Cantidad debe
+                ser mayor a 0</p>
             </div>
             <div class="mb-3">
               <label class="form-label" :for="`precio-${item.id}`">Precio</label>
-              <input class="form-control" :class="{ 'border border-danger': esPrecioInvalido(item.precio) }"
-                type="number" :name="`precio-${item.id}`" :id="`precio-${item.id}`" v-model.number.lazy="item.precio">
-              <p class="text-danger" v-if="esPrecioInvalido(item.precio)">⚠︎ Precio debe ser mayor a 0</p>
+              <input class="form-control"
+                :class="{ 'border border-danger': esPrecioInvalido(item.precio) && item.precioTocado }" type="number"
+                :name="`precio-${item.id}`" :id="`precio-${item.id}`" v-model.number.lazy="item.precio"
+                @blur="item.precioTocado = true">
+              <p class="text-danger" v-if="esPrecioInvalido(item.precio) && item.precioTocado">⚠︎ Precio debe ser mayor
+                a 0</p>
             </div>
             <div class="mb-3">
               <button class="btn btn-danger" @click="eliminarItem(index)">Eliminar</button>
